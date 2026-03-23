@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Joke Generator</title>
+    <style>
+      /* Page background and font */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #1a1a2e;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      /* The card in the middle */
+      .card {
+        background-color: #16213e;
+        padding: 40px;
+        border-radius: 16px;
+        text-align: center;
+        max-width: 500px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      }
+
+      h1 {
+        margin-bottom: 24px;
+        font-size: 24px;
+        color: #e94560;
+      }
+
+      /* Where the joke text appears */
+      #joke-setup {
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+
+      #joke-punchline {
+        font-size: 16px;
+        color: #a8dadc;
+        font-style: italic;
+        margin-bottom: 24px;
+        min-height: 24px;
+      }
+
+      /* The button */
+      button {
+        background-color: #e94560;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #c73652;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>😂 Random Joke Generator</h1>
+      <p id="joke-setup">Click the button to get a joke!</p>
+      <p id="joke-punchline"></p>
+      <button onclick="fetchJoke()">Get a Joke 🎲</button>
+    </div>
+
+    <script>
+      // This function runs when the button is clicked
+      function fetchJoke() {
+        // Show loading message while fetching
+        document.getElementById("joke-setup").textContent = "Loading...";
+        document.getElementById("joke-punchline").textContent = "";
+
+        // Fetch a random joke from the API
+        fetch("https://official-joke-api.appspot.com/random_joke")
+          .then(response => response.json())
+          .then(data => {
+            // Display the joke on the page
+            document.getElementById("joke-setup").textContent = data.setup;
+            document.getElementById("joke-punchline").textContent = data.punchline;
+          })
+          .catch(error => {
+            // Show error if something goes wrong
+            document.getElementById("joke-setup").textContent = "Oops! Couldn't fetch a joke. Try again!";
+            console.log("Error:", error);
+          });
+      }
+    </script>
+  </body>
+</html>
